@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智慧商品信息管理系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- 顶部标题栏 -->
+    <div class="top-bar">
+        <h1>智慧商品信息管理系统</h1>
+        <div class="user-info">
+            <span>欢迎，<strong sec:authentication="name">admin</strong></span>
+            <span class="role-badge" sec:authentication="principal.authorities">[ROLE_admin]</span>
+            <a href="/logout" class="btn-logout">退出登录</a>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- 左侧边栏导航 -->
+        <div class="sidebar">
+            <ul class="nav-menu">
+                <li><a href="/welcome" target="contentFrame" class="nav-item active">
+                    🏠 首页
+                </a></li>
+                <li><a href="/product/list" target="contentFrame" class="nav-item">
+                    📦 商品列表
+                </a></li>
+                <!-- 仅管理员可见 -->
+                <li sec:authorize="hasAuthority('ROLE_admin')">
+                    <a href="/product/add" target="contentFrame" class="nav-item">
+                        ➕ 添加商品
+                    </a>
+                </li>
+                <li sec:authorize="hasAuthority('ROLE_admin')">
+                    <a href="/category/list" target="contentFrame" class="nav-item">
+                        📂 分类管理
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 右侧内容区（iframe） -->
+        <div class="content-area">
+            <iframe name="contentFrame" src="/welcome"
+                    frameborder="0" class="content-frame"></iframe>
+        </div>
+    </div>
+
+    <!-- 导航高亮脚本 -->
+    <script>
+        document.querySelectorAll('.nav-item').forEach(function(item) {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(function(el) {
+                    el.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

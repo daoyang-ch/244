@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>编辑商品</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="iframe-body">
+
+    <div class="page-header">
+        <h2>编辑商品</h2>
+    </div>
+
+    <div class="form-container">
+        <form th:action="@{/product/update}" method="post">
+            <input type="hidden" name="id" th:value="${product.id}">
+
+            <div class="form-group">
+                <label>商品名称</label>
+                <input type="text" name="name" th:value="${product.name}" required>
+            </div>
+            <div class="form-group">
+                <label>所属分类</label>
+                <select name="catId" required>
+                    <option value="">请选择分类</option>
+                    <option th:each="cat:${categories}"
+                            th:value="${cat.id}"
+                            th:text="${cat.name}"
+                            th:selected="${cat.id == product.catId}">分类名称</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>价格</label>
+                <input type="number" name="price" step="0.01" th:value="${product.price}" required>
+            </div>
+            <div class="form-group">
+                <label>发布日期</label>
+                <input type="date" name="releaseDateStr"
+                       th:value="${#dates.format(product.releaseDate, 'yyyy-MM-dd')}" required>
+            </div>
+            <div class="form-group">
+                <label>商品图片URL</label>
+                <input type="text" name="photoUrl" th:value="${product.photoUrl}">
+            </div>
+            <div class="form-group">
+                <label>商品描述</label>
+                <textarea name="descp" th:text="${product.descp}"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">更新</button>
+                <a href="/product/list" class="btn btn-back">返回</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>

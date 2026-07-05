@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>添加分类</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="iframe-body">
+
+    <div class="page-header">
+        <h2>添加分类</h2>
+    </div>
+
+    <div class="form-container">
+        <form th:action="@{/category/save}" method="post">
+            <div class="form-group">
+                <label>分类名称</label>
+                <input type="text" name="name" placeholder="请输入分类名称" required>
+            </div>
+            <div class="form-group">
+                <label>分类描述</label>
+                <textarea name="descp" placeholder="请输入分类描述"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a href="/category/list" class="btn btn-back">返回</a>
+            </div>
+        </form>
+    </div>
+
+</body>
+</html>
